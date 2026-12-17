@@ -37,13 +37,15 @@ jobs:
         run: |
           ARGS=""
           for c in $CONFIGS; do ARGS="$ARGS --config $c"; done
-          semgrep scan $ARGS --sarif --output semgrep.sarif
+          semgrep scan $ARGS --sarif-output=semgrep.sarif --json-output=semgrep.json
 
       - name: Guardar relatório
         uses: actions/upload-artifact@v4
         with:
-          name: semgrep-sarif
-          path: semgrep.sarif
+          name: semgrep-resultados
+          path: |
+            semgrep.sarif
+            semgrep.json
           retention-days: 7   # relatório pode conter trechos de código e segredos
 
   sonarqube:
